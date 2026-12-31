@@ -365,7 +365,7 @@ python -X utf8 client.py chat --control-port 18080 --key-file keys/alice_key.jso
   слушающий сокет на эфемерном порту, выдаёт случайный токен и нормализованный
   путь в ответе `150`, а клиент подключается к этому сокету;
 - подключ передачи выводится из мастер-ключа сессии:
-  `transfer_key(master, token, command, path) = HMAC-SHA-256(master, "subkey-v1|ftp-data-v1|" || token || command || path)`;
+  `transfer_key(master, token, command, path) = HMAC-SHA-256(master, "subkey-v1|ftp-data-v1|" || token || "|" || command || "|" || path)`;
 - содержимое файла или список каталога шифруются `seal` с associated data,
   привязанным к команде и пути (`ftp-retr-v1|...`, `ftp-stor-v1|...`,
   `ftp-list-v1`), поэтому подмена, перестановка или повтор передачи
